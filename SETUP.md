@@ -354,4 +354,4 @@ swift run macdict-probe lookup 학교
 
 </details>
 
-[한국어 처음으로 ↑](#한국어)　·　[English ↑](#set-up-macdict-community)　·　[README](README.md)
+[한국어 처음으로 ↑](#한국어)　·　[English ↑](#set-up-macdict-community)　·　[한국어 소개](README-ko.md)

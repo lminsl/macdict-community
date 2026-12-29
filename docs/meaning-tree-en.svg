@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="578" viewBox="0 0 1080 578" role="img" aria-labelledby="title detail">
+  <title id="title">How meanings build on one another</title>
+  <desc id="detail">High-resolution vocabulary and perfect grammar combine to give a perfect understanding of a phrase, then a perfect understanding of a sentence.</desc>
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#fdf9ed"/>
+      <stop offset="1" stop-color="#f6efde"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1078" height="576" rx="28" fill="url(#paper)" stroke="#e8ddc5" stroke-width="2"/>
+  <g fill="#142443" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="57" letter-spacing="-1.5">
+    <text x="266" y="90">High-resolution</text>
+    <text x="266" y="152" font-size="65" font-style="italic" fill="#2149bf">vocabulary</text>
+    <text x="814" y="90">Perfect</text>
+    <text x="814" y="152" font-size="65" font-style="italic" fill="#2149bf">grammar</text>
+    <text x="540" y="355">Perfect understanding of <tspan font-style="italic" fill="#2149bf">a phrase</tspan></text>
+    <text x="540" y="512">Perfect understanding of <tspan font-style="italic" fill="#2149bf">a sentence</tspan></text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M519 123h42m-21-21v42" stroke="#dc4d2a" stroke-width="8"/>
+    <path d="M266 200v6c0 59 274 4 274 68M814 200v6c0 59-274 4-274 68M540 399v43" stroke="#244dc7" stroke-width="5"/>
+    <path d="M525 261l15 17 15-17M525 428l15 17 15-17" stroke="#244dc7" stroke-width="6"/>
+  </g>
+</svg>
