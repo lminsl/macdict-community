@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 266" width="1440" height="266" role="img" aria-labelledby="title">
+<title id="title">Setup / 설치 안내</title>
+<defs>
+  <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fdf9ed"/><stop offset="1" stop-color="#f6efde"/></linearGradient>
+  <linearGradient id="cover" x2=".4" y2="1"><stop stop-color="#4c7ef3"/><stop offset=".55" stop-color="#214fca"/><stop offset="1" stop-color="#103aa8"/></linearGradient>
+  <linearGradient id="left"><stop stop-color="#fbf2d9"/><stop offset=".28" stop-color="#fffdf4"/><stop offset=".7" stop-color="#fff9e7"/><stop offset="1" stop-color="#dfc89f"/></linearGradient>
+  <linearGradient id="right"><stop stop-color="#d1b488"/><stop offset=".14" stop-color="#f9efd4"/><stop offset=".55" stop-color="#fffdf4"/><stop offset=".9" stop-color="#fff9e9"/><stop offset="1" stop-color="#efe0be"/></linearGradient>
+  <linearGradient id="ribbon" x2=".25" y2="1"><stop stop-color="#ca341f"/><stop offset=".25" stop-color="#f35a33"/><stop offset="1" stop-color="#e7401d"/></linearGradient>
+  <radialGradient id="shadow"><stop stop-color="#765a2c" stop-opacity=".24"/><stop offset="1" stop-color="#765a2c" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1440" height="266" rx="32" fill="url(#paper)"/>
+<rect x="1" y="1" width="1438" height="264" rx="31" fill="none" stroke="#e8ddc5" stroke-width="2"/><path fill="#142443" d="M84.6 145.1H89L91.5 157.6Q94 160.8 100.2 163.3Q106.5 165.8 112.5 165.8Q122.2 165.8 127.6 160.9Q133 156 133 147.3Q133 142.3 130.9 139.1Q128.8 135.9 125.4 133.6Q122 131.4 117.6 129.8Q113.3 128.3 108.7 126.7Q104.1 125.1 99.8 123.2Q95.4 121.3 92 118.3Q88.6 115.3 86.5 111Q84.4 106.6 84.4 100.2Q84.4 89.2 92.7 82.9Q101 76.6 115.6 76.6Q126.8 76.6 139.9 79.6V98.8H135.4L133 87.5Q125.9 82.4 115.6 82.4Q106.4 82.4 101.2 86.2Q96 89.9 96 96.5Q96 101 98.1 104Q100.2 106.9 103.6 109Q107 111.1 111.4 112.6Q115.8 114.2 120.3 115.8Q124.9 117.4 129.3 119.4Q133.7 121.5 137.1 124.6Q140.5 127.7 142.6 132.2Q144.7 136.7 144.7 143.4Q144.7 156.7 136.5 164Q128.3 171.4 112.9 171.4Q105.4 171.4 97.9 170.1Q90.4 168.8 84.6 166.5ZM169.2 137.4V138.7Q169.2 148.2 171.3 153.4Q173.4 158.7 177.8 161.5Q182.1 164.2 189.2 164.2Q193 164.2 198.1 163.6Q203.1 163 206.4 162.2V166.1Q203.1 168.2 197.5 169.8Q191.8 171.4 185.9 171.4Q170.8 171.4 163.8 163.3Q156.8 155.1 156.8 137.2Q156.8 120.2 163.9 111.9Q171 103.6 184.1 103.6Q209 103.6 209 131.8V137.4ZM184.1 109.1Q177 109.1 173.2 114.9Q169.3 120.6 169.3 131.9H197Q197 119.6 193.9 114.3Q190.7 109.1 184.1 109.1ZM234.8 171.4Q228.2 171.4 224.9 167.5Q221.6 163.5 221.6 156.4V111.1H213.1V108L221.8 105.3L228.7 90.6H233V105.3H247.8V111.1H233V155.2Q233 159.7 235.1 161.9Q237.1 164.2 240.4 164.2Q244.4 164.2 250.1 163.1V167.6Q247.7 169.2 243.2 170.3Q238.6 171.4 234.8 171.4ZM270.4 151.5Q270.4 163.4 281.4 163.4Q289.9 163.4 297.4 161.3V110.1L287.6 108.4V105.3H308.7V165.2L316.9 166.9V170H298.1L297.5 164.8Q292.6 167.5 286.2 169.4Q279.8 171.4 275.5 171.4Q258.9 171.4 258.9 152.4V110.1L250.7 108.4V105.3H270.4ZM327.7 110.1 320.3 108.4V105.3H338.5L338.6 109.1Q341.5 106.6 346.4 105.1Q351.2 103.6 356.3 103.6Q368.6 103.6 375.4 112.2Q382.2 120.8 382.2 136.9Q382.2 153.3 374.8 162.4Q367.4 171.4 353.4 171.4Q345.6 171.4 338.6 169.9Q339 174.8 339 177.6V195.1L350.3 196.8V200H319.5V196.8L327.7 195.1ZM369.8 136.9Q369.8 123.7 365.5 117.2Q361.2 110.8 352.5 110.8Q344.4 110.8 339 113.1V164.8Q345.2 165.9 352.5 165.9Q369.8 165.9 369.8 136.9Z"/><path d="M478 68L430 202" stroke="#dc4d2a" stroke-width="5"/><text x="522" y="170" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="94" font-weight="600" fill="#2149bf" letter-spacing="-3">설치 안내</text><g transform="translate(1023 19) scale(.522) rotate(-6 310 215)"><g stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="310" cy="365" rx="333" ry="42" fill="url(#shadow)"/>
+  <path d="M9 105 Q3 102 2 111 L22 357 Q23 364 33 365 Q179 344 273 384 C294 397 330 397 349 383 Q450 344 589 365 Q599 365 600 355 L621 112 Q623 102 615 103 Q478 65 311 117 Q174 67 9 105Z" fill="#122e76" stroke="#112e72" stroke-width="4"/>
+  <path d="M6 94 Q0 95 2 104 L21 344 Q22 354 34 353 Q169 332 276 373 C298 385 327 385 347 372 Q449 335 588 353 Q600 354 601 344 L621 103 Q622 94 614 93 Q460 58 312 108 Q163 54 6 94Z" fill="url(#cover)" stroke="#123b9b" stroke-width="3"/>
+  <path d="M14 105 L31 342 C140 327 224 337 280 362 Q309 383 344 361 C424 334 490 328 591 342 L610 104" fill="none" stroke="#7da4ff" stroke-width="2"/>
+  <path d="M273 356 Q311 381 351 354 L345 384 Q309 404 277 384Z" fill="#163c99"/>
+  <path d="M31 96L45 325 Q181 311 290 360 L312 361 L332 360 Q440 313 577 326 L592 94 Q411 67 311 122 Q168 62 31 96Z" fill="#caa570" stroke="#846941" stroke-width="2"/>
+  <path d="M28 91L43 315Q177 297 297 353L312 356L329 353Q440 299 579 316L594 91Q429 52 311 114Q182 49 28 91Z" fill="#f8eaca" stroke="#a48252" stroke-width="1.8"/>
+  <path d="M24 81L42 307 Q179 282 310 353 Q439 282 581 307 L598 81 Q439 34 311 109 Q167 37 24 81Z" fill="#fffbef" stroke="#ad9367" stroke-width="1.8"/>
+  <path d="M23 69L41 297 Q179 265 310 350 Q447 266 583 297 L599 69 Q439 20 311 105 Q161 26 23 69Z" fill="#e9d5ab" stroke="#b29a70" stroke-width="1.6"/>
+  <path d="M38 56L51 287 Q195 255 311 346 Q440 259 571 285 L585 52 Q429 16 311 97 Q173 13 38 56Z" fill="#fffaf0" stroke="#ad8d62" stroke-width="1.8"/>
+  <path d="M49 46 C153 11 257 36 311 91 L311 346 C263 292 154 250 63 273 Z" fill="url(#left)" stroke="#987c50" stroke-width="2"/>
+  <path d="M311 91 C372 32 479 14 573 42 L556 271 C456 254 372 283 311 346Z" fill="url(#right)" stroke="#987c50" stroke-width="2"/>
+  <path d="M311 94L311 344" stroke="#9c754e" stroke-width="3"/>
+  <path d="M304 97L304 329M319 96L319 328" stroke="#fff5d4" stroke-width="3" opacity=".85"/>
+  <path d="M74 64 Q184 38 281 100 M344 99Q444 38 550 60" stroke="#aa8a60" stroke-width="1.8" fill="none"/>
+  <g fill="none" stroke="#7a8ca0" stroke-width="4" opacity=".75">
+    <path d="M98 216 Q171 207 260 241 M101 232 Q179 224 240 250 M366 238 Q432 209 520 212 M365 256 Q421 228 480 229"/>
+  </g>
+  <g fill="#e8d1a6" stroke="#b79967" stroke-width="1.5">
+    <path d="M66 272 Q175 245 292 332 Q186 258 66 272ZM337 327 Q439 251 556 271 Q441 256 337 327Z"/>
+  </g>
+  <path d="M419 284Q431 279 455 276 C444 305 438 356 454 404 L427 394 L406 418 Q393 338 419 284Z" fill="#722d24" opacity=".16"/>
+  <path d="M416 282Q435 276 456 274 C444 310 441 351 460 396 L432 387 L412 411 Q392 354 416 282Z" fill="url(#ribbon)" stroke="#b62e18" stroke-width="1.5"/>
+  <path d="M424 286Q405 347 418 394" fill="none" stroke="#ffab74" stroke-width="2"/>
+  <g transform="matrix(.96 .12 .04 .94 113 65)" fill="#173eac">
+    <path fill-rule="evenodd" d="M70 0H76L126 118Q130 127 143 128V134H85V128Q105 127 100 114L90 90H40L31 113Q25 127 45 128V134H0V128Q13 127 19 114ZM44 81H86L65 29Z"/>
+  </g>
+  <g transform="matrix(.89 -.117 -.04 .85 386 95)" fill="#1c3c8b">
+    <path d="M24 2L54 0L55 11L25 12ZM0 22L84 18L84 29L0 33ZM97 0L117 -1L114 40L139 38L138 50L113 52L111 100L94 101Z"/>
+    <path fill-rule="evenodd" d="M43 39C86 36 84 89 42 91C-1 93 0 41 43 39ZM43 48C21 49 21 84 42 82C64 81 64 46 43 48Z"/>
+    <path d="M29 103L48 101L47 125L118 120L119 134L29 138Z"/>
+  </g>
+  <g fill="#dc4b2a"><circle cx="281" cy="100" r="3.5"/><circle cx="344" cy="99" r="3.5"/></g>
+</g></g><path transform="translate(1356 42) scale(0.45)" fill="#e85432" d="M0-24Q3-4 22-3L22 2Q4 5 2 24H-2Q-5 5-22 2V-2Q-4-4-2-24Z"/><path transform="translate(1372 59) scale(0.21)" fill="#e85432" d="M0-24Q3-4 22-3L22 2Q4 5 2 24H-2Q-5 5-22 2V-2Q-4-4-2-24Z"/>
+</svg>

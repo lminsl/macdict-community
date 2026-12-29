@@ -1,12 +1,33 @@
+![MacDict Community · Setup / 설치 안내](docs/setup.svg)
+
+<p align="center">
+  <a href="#set-up-macdict-community"><b>English</b></a>　·　<a href="#한국어"><b>한국어</b></a>　·　<a href="README.md">Overview / 소개</a>　·　<a href="AGENTS.md">AI agent / 에이전트</a>
+</p>
+
 # Set up MacDict Community
 
-[한국어](#한국어) · [Overview](README.md) · [Agent instructions](AGENTS.md)
+**[1 · Prepare your Mac](#requirements)　→　[2 · Install](#install-and-verify)　→　[3 · Look up a word](#first-lookup)**
 
-These steps build the app on your Mac. No AI account, Anki installation or administrator access is needed to run the app. Installing Apple’s developer tools may require administrator approval.
+MacDict builds on your Mac and reads the dictionaries you choose in Apple’s Dictionary app. Once they finish downloading, you can look up words offline. You can skip AI and Anki entirely.
 
 ## Requirements
 
-Use **macOS 14 or later** and **Swift 6**. Check your Mac in Terminal.
+**macOS 14 or later**　·　**Swift 6**　·　**One or more local dictionaries**
+
+Open **Dictionary** from Spotlight. Press <kbd>⌘</kbd> <kbd>,</kbd> to open Settings. Enable the sources you want, wait for downloads to finish, then try a sample word in Dictionary.
+
+| To see… | Enable in Dictionary | Select in MacDict | Try |
+| --- | --- | --- | --- |
+| English definitions | New Oxford American Dictionary | English | **take** |
+| Korean translations | Korean–English New Ace | Korean–English | **attend** |
+| Korean definitions | Korean New Ace | Korean | **학교** |
+
+For **Refine**, enable the first two sources. Dictionary names can vary with your Mac’s language. MacDict uses some undocumented DictionaryServices functions, so availability and formatting may change with macOS.
+
+<details>
+<summary><strong>Check or install Apple’s developer tools</strong></summary>
+
+In Terminal, check the macOS version, selected developer directory and Swift version.
 
 ```sh
 sw_vers -productVersion
@@ -14,38 +35,42 @@ xcode-select -p
 swift --version
 ```
 
-If the developer tools are missing, run `xcode-select --install`, complete Apple’s installer and repeat those checks. If Swift is older than 6, update Xcode or its Command Line Tools. A browser or a Linux development environment cannot provide the macOS dictionary service.
+If the tools are missing, run `xcode-select --install`, finish Apple’s installer and repeat the checks. If Swift is older than 6, update Xcode or its Command Line Tools. Apple’s installer may require administrator approval. MacDict itself runs under your own account.
 
-1. Open **Dictionary** in Spotlight. Choose **Dictionary → Settings** (⌘,).
-2. Enable at least one source from the table below. Names may vary with the macOS language. Wait for downloads to finish.
-3. Verify that the sample word opens in Dictionary itself. If you want Refine, enable **both** Korean–English New Ace and New Oxford American Dictionary.
-
-| What you want | Source in Dictionary | MacDict label | Try |
-| --- | --- | --- | --- |
-| English explanations | New Oxford American Dictionary | English | take |
-| Korean translations of English words | Korean–English New Ace | Korean–English | attend |
-| Definitions in Korean | Korean New Ace | Korean | 학교 |
-
-MacDict uses the macOS DictionaryServices record interface, including undocumented functions. Availability and entry layout can change between system releases. The app does not install dictionaries.
+</details>
 
 ## Install and verify
 
-For a guided menu in Finder, review and double-click `Setup.command` from the extracted project. Choose **1** for a preview, **2** to install, or **0** to cancel. A blank answer cancels. The menu asks separately before launching. If Finder blocks the downloaded command, use the Terminal workflow below from a fresh clone.
+Choose **one** route. Both build from source and verify the local signature. Quit any running copy before updating.
 
-If you already have a Git checkout, open its root directory in Terminal and skip the clone. Otherwise run the following commands.
+### Finder
+
+1. On [GitHub](https://github.com/lminsl/macdict-community), choose **Code → Download ZIP** and unzip the project.
+2. Review [Setup.command](Setup.command) and the [setup script](scripts/setup.sh). Double-click **Setup.command** to open its menu in Terminal.
+3. Enter a number below. After a successful build, type <kbd>y</kbd> to open the app.
+
+| Key | What happens | Where to find the app |
+| :---: | --- | --- |
+| <kbd>1</kbd> | Build a preview in the project | `build/MacDict.app` |
+| <kbd>2</kbd> | Install for your account | `~/Applications/MacDict Community.app` |
+| <kbd>0</kbd> or <kbd>Return</kbd> | Cancel | No build or installation |
+
+If Finder blocks the downloaded command, keep macOS security protections enabled and follow the Terminal route from a fresh clone.
+
+<details>
+<summary><strong>Terminal · clone, check, build and open</strong></summary>
+
+If you already have a Git checkout, open its root directory and skip the first two lines. Review [doctor.sh](scripts/doctor.sh) and [setup.sh](scripts/setup.sh) before running them.
 
 ```sh
 git clone https://github.com/lminsl/macdict-community.git
 cd macdict-community
-```
-
-Review `scripts/doctor.sh` and `scripts/setup.sh`. The doctor checks local tools and dictionary availability. It reports optional CLI tools without signing in. A successful check can still list a missing dictionary.
-
-```sh
 ./scripts/doctor.sh
 ```
 
-Choose **one** path. Both build a locally signed app. Neither launches it automatically.
+Look for **active** next to the desired source. The check can succeed with missing dictionaries. Optional CLI detection does not verify sign-in.
+
+Choose one command pair. Neither launches the app automatically.
 
 **Preview in this checkout**
 
@@ -54,46 +79,79 @@ Choose **one** path. Both build a locally signed app. Neither launches it automa
 app="build/MacDict.app"
 ```
 
-**Install for this macOS user** — quit any running copy first. The installer keeps backups of prior compatible installations in `~/Library/Application Support/MacDict Community/Backups/`.
+**Install in your Applications folder**
 
 ```sh
 ./scripts/setup.sh --install
 app="$HOME/Applications/MacDict Community.app"
 ```
 
-In the same Terminal window, after the chosen command succeeds, verify the signature and open the app.
+After a successful build, use the same Terminal window to check the signature and launch.
 
 ```sh
-codesign --verify --deep --strict "$app"
-open "$app"
+codesign --verify --deep --strict "$app" && open "$app"
 ```
 
-A valid local signature checks bundle integrity. It does not mean Apple has notarized the build. If verification fails, stop and inspect the build error. Do not disable Gatekeeper.
+</details>
 
-**First lookup.** Press **⌘K**, type **take**, press **Return** and select a local result. Look for **take off** among the phrasal verbs. If you enabled only the Korean dictionary, try **학교** instead. Press **⌘Y** to revisit searches. Use **Settings → Pause history** to stop recording new lookups.
+> [!NOTE]
+> The app is signed locally. Apple has not notarized this build. If verification fails, stop and check the error. When updating an installed copy, the installer keeps the previous compatible app in `~/Library/Application Support/MacDict Community/Backups/`.
+
+## First lookup
+
+Press <kbd>⌘</kbd> <kbd>K</kbd>, type **take**, then press <kbd>Return</kbd>. Select **English** and find **take off** under phrasal verbs. If you enabled only Korean–English, try **attend**. For Korean, try **학교**.
+
+**You’re ready when a local definition appears.** Press <kbd>⌘</kbd> <kbd>Y</kbd> to revisit searches. Choose **Settings → Pause history** to stop recording new ones.
 
 ## Optional features
 
-**AI.** Providers and automatic rewriting start disabled. Open **Settings** (⌘,) → **AI reference**. Choose only providers you trust. Sign in to Codex CLI or Claude Code separately, or fill in **Anthropic model ID** with a model available to your account and save your API key to Keychain in the app. If set in the app’s environment, `MACDICT_COMMUNITY_ANTHROPIC_MODEL` takes precedence. Never put keys in an issue or chat. **Test** makes a real request. Providers can charge for use or consume a subscription quota. If more than one provider is enabled, an unsuccessful request can go to the next one.
+[AI and Refine](#ai-and-refine)　·　[Anki](#anki)　·　[Troubleshooting](#troubleshooting)
 
-| Feature | What can leave the Mac |
+Providers and automatic rewriting start **off**. Before enabling a feature, check what it can share.
+
+| Action | Data and destination |
 | --- | --- |
-| Difficulty dots and related-word ranking | Background requests can include the headword, dictionary, sense identifiers, phrase headings, register labels and related words. |
-| AI reference | The word, question and any included selection. |
-| Refine | Local English and Korean–English dictionary excerpts for the word. Enabling automatic rewriting lets a lookup trigger this in the background. |
-| Naver and Merriam-Webster | Selecting the site tab sends the submitted query to that service. Naver tries the first matching dictionary entry and may show search results. |
-| Search web | Your selected text opens in Google Search in the default browser. An offline request can open after reconnection. |
-| Anki | Cards you choose to send go to AnkiConnect on your Mac. Your Anki sync settings govern further syncing. |
+| Enable AI | Background difficulty estimates and related-word ranking can send headwords, dictionary names, sense IDs, parts of speech, phrase headings, usage labels and related words to an enabled provider. |
+| Ask AI | The provider receives the word, question and any included selection. |
+| Use Refine | The provider receives dictionary excerpts for the word. Automatic rewriting lets a lookup trigger this in the background. |
+| Choose Naver or Merriam-Webster | The site receives your submitted query. Naver tries the first matching dictionary entry and can fall back to search results. |
+| Choose Search web | The selection opens in Google Search in your default browser. An offline request can open after reconnection. |
+| Send to Anki | The selected cards go to local AnkiConnect. Anki’s sync settings govern further syncing. |
 
-To try **Refine**, open **attend** in Korean–English, open **Your page → Refined**, then choose **Rewrite this word**. The rules are included with the app. Use **Compare** to check the AI result against the original. Treat difficulty levels, glosses and examples as estimates. Leave **Rewrite new words automatically** off if you prefer to request each rewrite yourself.
+### AI and Refine
 
-**Anki.** Install AnkiConnect in desktop Anki, restart Anki and leave it open. MacDict uses `127.0.0.1:8765`. In MacDict Settings, confirm the deck and choose **Check Anki** before sending anything. The default mapping expects the **Default** deck and **Basic** note type with **Front** and **Back** fields. If your note type or fields have localized names, adjust `modelName`, `frontField` and `backField` in `anki.json` in the data folder below. Cards can stay queued while Anki is closed and send when it becomes available.
+1. Open **Settings → AI reference**. Enable only providers you trust. They are tried in order, so a failed request can pass to the next enabled provider.
+2. Sign in to **Codex CLI** or **Claude Code** separately. For the **Anthropic API**, enter an available **Anthropic model ID** and save the API key to Keychain in the app. If set in the app’s environment, `MACDICT_COMMUNITY_ANTHROPIC_MODEL` takes precedence.
+3. **Test** sends a real request. Model calls may cost money or use subscription quota. Never paste credentials into an issue or chat.
+4. Look up **attend** in Korean–English. Choose **Your page → Refined → Rewrite this word**. The rules are built in. Check glosses and examples against the original with **Compare**. Difficulty levels are estimates.
 
-**Local files.** The default data folder is `~/Library/Application Support/MacDict Community/`. It can contain lookup history, notes, cards, generated entries and caches. Quit the app before copying this folder as a backup. Keep it out of source control and support reports.
+Keep **Rewrite new words automatically** off to request each rewrite manually. Other enabled AI features can still run in the background.
+
+### Anki
+
+Install **AnkiConnect** in desktop Anki, restart Anki and leave it open. In MacDict Settings, confirm the deck and choose **Check Anki**. The default endpoint is `127.0.0.1:8765`. Cards you send while Anki is closed can wait and send when it reopens.
+
+| Deck | Note type | Fields |
+| --- | --- | --- |
+| Default | Basic | Front · Back |
+
+If your field or note type names differ, edit `modelName`, `frontField` and `backField` in `anki.json` in the data folder below.
+
+**Local data** lives in `~/Library/Application Support/MacDict Community/` by default. Quit the app before backing up this folder. Keep your history, notes, cards, generated entries and caches private.
 
 ## Troubleshooting
 
-Run these from the checkout. The probe runs a local dictionary lookup without launching the app. Use a sample term and keep raw entry text private.
+| Symptom | First check |
+| --- | --- |
+| No results | Try the word in Dictionary. Finish the download, reopen MacDict and run `./scripts/doctor.sh`. |
+| Build failed | Check the first compiler error, `swift --version` and `xcrun --sdk macosx --show-sdk-path`. |
+| Installation stopped | Quit the running copy normally. If another app occupies the destination, preserve it and use the preview. |
+| AI unavailable | Check the provider toggle, login and executable path. Finding the CLI does not confirm authentication. |
+
+<details>
+<summary><strong>Run local diagnostics or report a problem</strong></summary>
+
+From the project directory, inspect the dictionary list and look for result groups matching the enabled sources.
 
 ```sh
 swift run macdict-probe dicts
@@ -101,33 +159,71 @@ swift run macdict-probe lookup take
 swift run macdict-probe lookup 학교
 ```
 
-- **No match.** Check for an actual result group, then try the same word in Dictionary. Finish the download, quit and reopen MacDict, and run the doctor again.
-- **Build failed.** Check the first compiler error, the Swift version and `xcrun --sdk macosx --show-sdk-path`. For a development check run `swift build --product MacDict` and `swift test`.
-- **Install stopped.** Quit the running copy normally. If another bundle already occupies the destination, keep it and use the preview instead.
-- **AI unavailable.** Check the provider toggle, login and executable path in Settings. A CLI found on PATH may still need authentication. Skip live tests unless you intend to send a request.
-- **Reporting an issue.** Include the macOS and Swift versions, affected source, a reproducible sample word and a short redacted error. Omit credentials, personal paths, history, full dictionary entries and raw logs.
+For a development check, run `swift build --product MacDict` and `swift test`. Report the macOS and Swift versions, affected source, a sample word and a short redacted error. Exclude credentials, private paths, history, dictionary text and raw logs.
+
+</details>
+
+[Back to setup](#set-up-macdict-community)　·　[한국어로 읽기 ↓](#한국어)
+
+---
 
 ## 한국어
 
+**[1 · 준비](#준비)　→　[2 · 설치](#빌드와-설치)　→　[3 · 첫 검색](#첫-검색)**
+
+MacDict는 내 Mac에서 소스 코드를 빌드하고 Apple 사전 앱에 설치된 사전을 읽습니다. 사전 다운로드가 끝나면 인터넷 없이도 검색할 수 있습니다. AI와 Anki는 필요할 때만 설정하세요.
+
 ### 준비
 
-**macOS 14 이상**과 **Swift 6**이 필요합니다. 터미널에서 `sw_vers -productVersion`, `xcode-select -p`, `swift --version`으로 확인하세요. 개발 도구가 없다면 `xcode-select --install`을 실행해 Apple 설치 절차를 마칩니다. Swift가 6보다 낮으면 개발 도구를 업데이트하세요.
+**macOS 14 이상**　·　**Swift 6**　·　**지원 사전 한 종류 이상**
 
-Spotlight에서 **사전**을 열고 **사전 → 설정**(⌘,)에서 원하는 사전을 켜세요. 다운로드가 끝난 뒤 사전 앱에서 직접 검색해 보세요.
+Spotlight에서 **사전**을 열고 <kbd>⌘</kbd> <kbd>,</kbd>를 눌러 설정을 엽니다. 원하는 사전을 켜고 다운로드가 끝나면 사전 앱에서 예시 단어를 검색해 보세요.
 
 | 원하는 기능 | 켤 사전 | MacDict 표시 | 예시 |
 | --- | --- | --- | --- |
-| 영어 풀이 | New Oxford American Dictionary | English | take |
-| 영어 단어의 한국어 뜻 | 뉴에이스 영한사전 | Korean–English | attend |
-| 한국어 풀이 | 뉴에이스 국어사전 | Korean | 학교 |
+| 영어 풀이 | New Oxford American Dictionary | English | **take** |
+| 영어 단어의 한국어 뜻 | 뉴에이스 영한사전 | Korean–English | **attend** |
+| 한국어 풀이 | 뉴에이스 국어사전 | Korean | **학교** |
 
-Refine을 쓰려면 영한사전과 영영사전을 모두 켜세요. MacDict는 macOS의 비공개 사전 인터페이스도 사용하므로 운영체제 버전에 따라 표시 방식이나 지원 여부가 달라질 수 있습니다.
+**Refine**을 쓰려면 위의 영영사전과 영한사전을 모두 켜세요. 사전 이름은 Mac의 언어 설정에 따라 다를 수 있습니다. MacDict는 일부 비공개 DictionaryServices 함수를 사용하므로 macOS 버전에 따라 지원 여부나 표시 방식이 달라질 수 있습니다.
+
+<details>
+<summary><strong>Apple 개발 도구 확인 및 설치</strong></summary>
+
+터미널에서 macOS 버전, 개발 도구 경로, Swift 버전을 확인하세요.
+
+```sh
+sw_vers -productVersion
+xcode-select -p
+swift --version
+```
+
+개발 도구가 없으면 `xcode-select --install`을 실행해 Apple 설치 절차를 마친 뒤 다시 확인하세요. Swift가 6보다 낮으면 Xcode 또는 Command Line Tools를 업데이트하세요. 개발 도구를 설치할 때는 관리자 승인이 필요할 수 있습니다. MacDict 자체는 사용자 계정에서 실행됩니다.
+
+</details>
 
 ### 빌드와 설치
 
-Finder에서 압축을 푼 프로젝트의 `Setup.command`를 확인한 뒤 두 번 클릭해도 됩니다. 미리 보기는 **1**, 설치는 **2**, 취소는 **0** 또는 빈 입력입니다. 실행 여부는 마지막에 따로 묻습니다. Finder에서 차단되면 보안 설정을 바꾸지 말고 아래처럼 터미널에서 새로 복제하세요.
+아래 방법 중 **하나만** 선택하세요. 두 방법 모두 소스 코드로 앱을 빌드하고 로컬 서명을 확인합니다. 업데이트 전에 실행 중인 앱을 종료하세요.
 
-이미 Git으로 복제한 저장소가 있다면 해당 폴더로 이동하고 처음 두 줄은 건너뛰세요. 실행 전에 스크립트를 읽어 보세요.
+#### Finder에서 설치하기
+
+1. [GitHub](https://github.com/lminsl/macdict-community)에서 **Code → Download ZIP**을 선택한 뒤 압축을 풉니다.
+2. [Setup.command](Setup.command)와 [설치 스크립트](scripts/setup.sh)를 확인하세요. **Setup.command**를 두 번 클릭하면 터미널에 메뉴가 열립니다.
+3. 아래에서 원하는 번호를 입력하세요. 빌드 후 실행 여부를 물으면 **네**를 입력합니다.
+
+| 입력 | 동작 | 앱 위치 |
+| :---: | --- | --- |
+| <kbd>1</kbd> | 프로젝트 안에 미리 보기 빌드 | `build/MacDict.app` |
+| <kbd>2</kbd> | 내 계정에 설치 | `~/Applications/MacDict Community.app` |
+| <kbd>0</kbd> 또는 <kbd>Return</kbd> | 취소 | 빌드하거나 설치하지 않음 |
+
+Finder가 다운로드한 파일의 실행을 막으면 보안 설정을 그대로 두고 아래 터미널 방법으로 새로 복제하세요.
+
+<details>
+<summary><strong>터미널에서 복제, 확인, 빌드하고 실행하기</strong></summary>
+
+Git으로 이미 복제했다면 프로젝트 폴더로 이동하고 처음 두 줄은 건너뛰세요. 실행 전에 [doctor.sh](scripts/doctor.sh)와 [setup.sh](scripts/setup.sh)를 읽어 보세요.
 
 ```sh
 git clone https://github.com/lminsl/macdict-community.git
@@ -135,40 +231,99 @@ cd macdict-community
 ./scripts/doctor.sh
 ```
 
-진단 결과에서 사전 활성화 여부를 확인하세요. AI 도구나 Anki는 없어도 됩니다. 아래 두 방법 중 하나만 선택하세요.
+원하는 사전 옆에 **active**가 표시되는지 확인하세요. 사전이 없어도 진단은 성공할 수 있습니다. AI 도구가 감지되어도 로그인 상태까지 확인한 것은 아닙니다.
 
-**미리 보기**
+아래에서 한 가지 방법을 선택하세요. 두 방법 모두 앱을 자동 실행하지 않습니다.
+
+**프로젝트 안에 미리 보기 빌드**
 
 ```sh
 ./scripts/setup.sh
 app="build/MacDict.app"
 ```
 
-**내 응용 프로그램 폴더에 설치** — 실행 중인 앱은 먼저 정상 종료하세요. 설치 프로그램은 기존 호환 버전을 `~/Library/Application Support/MacDict Community/Backups/`에 백업합니다.
+**내 응용 프로그램 폴더에 설치**
 
 ```sh
 ./scripts/setup.sh --install
 app="$HOME/Applications/MacDict Community.app"
 ```
 
-빌드가 성공하면 같은 터미널 창에서 서명을 확인하고 앱을 엽니다. 로컬 서명과 Apple 공증은 다릅니다. 확인이 실패하면 오류를 점검하고 macOS 보안 설정을 끄지 마세요.
+빌드가 성공하면 같은 터미널 창에서 서명을 확인하고 앱을 여세요.
 
 ```sh
-codesign --verify --deep --strict "$app"
-open "$app"
+codesign --verify --deep --strict "$app" && open "$app"
 ```
 
-**첫 검색** — **⌘K**를 누르고 **take**를 입력한 뒤 **Return**을 누르세요. **English**에서 구동사 **take off**를 찾아보세요. 국어사전만 켰다면 **학교**를 검색하세요. 검색 기록은 **⌘Y**로 열고 **Settings → Pause history**에서 새 기록 저장을 멈출 수 있습니다.
+</details>
+
+> [!NOTE]
+> 이 앱은 내 Mac에서 서명하며 Apple 공증은 받지 않았습니다. 서명 확인이 실패하면 멈추고 오류를 확인하세요. 설치된 앱을 업데이트하면 기존 호환 버전이 `~/Library/Application Support/MacDict Community/Backups/`에 백업됩니다.
+
+### 첫 검색
+
+<kbd>⌘</kbd> <kbd>K</kbd>를 누르고 **take**를 입력한 뒤 <kbd>Return</kbd>을 누르세요. **English**를 선택해 구동사 **take off**를 찾아보세요. 영한사전만 켰다면 **attend**, 국어사전만 켰다면 **학교**를 검색하세요.
+
+**로컬 사전의 뜻풀이가 보이면 준비가 끝났습니다.** <kbd>⌘</kbd> <kbd>Y</kbd>로 검색 기록을 열 수 있습니다. 새 기록 저장을 멈추려면 **Settings → Pause history**를 선택하세요.
 
 ### 선택 기능과 개인정보
 
-- **AI** — 처음에는 제공자와 자동 재작성이 꺼져 있습니다. **Settings**(⌘,) → **AI reference**에서 원하는 제공자만 켜세요. Codex CLI와 Claude Code는 해당 도구에서 직접 로그인하세요. Anthropic API를 사용하려면 **Anthropic model ID**에 계정에서 쓸 수 있는 모델 이름을 입력하고 키는 앱 안에서 키체인에 저장하세요. **Test**는 실제 요청이며 요금이나 사용량이 발생할 수 있습니다. 제공자를 여러 개 켜면 실패한 요청이 다음 제공자로 넘어갈 수 있습니다.
-- **난이도와 관련 단어** — AI를 켜면 검색어, 사전 이름, 뜻 번호, 구문 표제어, 사용역 표시, 관련 단어가 백그라운드로 전송될 수 있습니다. AI에 질문하면 질문과 단어, 포함한 선택 영역도 전송됩니다.
-- **Refine** — 영한사전에서 **attend**를 연 뒤 **Your page → Refined → Rewrite this word**를 선택하세요. 규칙은 앱에 포함되어 있습니다. 영한·영영사전 본문 일부가 AI 제공자에게 전송됩니다. **Compare**에서 원문과 결과를 대조하세요. 직접 요청할 때만 전송하려면 **Rewrite new words automatically**를 꺼 두세요.
-- **온라인 사전** — Naver나 Merriam-Webster 탭을 선택하면 검색어를 해당 사이트로 보냅니다. Naver에서 첫 사전 항목을 찾지 못하면 검색 결과가 표시될 수 있습니다. **Search web**을 누르면 선택한 문구를 기본 브라우저에서 Google로 검색합니다. 오프라인에서 요청한 검색은 재연결 후 열릴 수 있습니다.
-- **Anki** — 데스크톱 Anki에 AnkiConnect를 설치하고 재시작하세요. MacDict 설정에서 **Check Anki**로 연결을 확인하세요. 기본 설정은 **Default** 덱과 **Basic** 노트 유형의 **Front**, **Back** 필드입니다. 노트 유형이나 필드 이름이 다르면 아래 데이터 폴더의 `anki.json`에서 `modelName`, `frontField`, `backField`를 수정하세요. 전송을 선택한 카드만 로컬 AnkiConnect로 보내며, 대기 중인 카드는 Anki를 다시 열 때 전송될 수 있습니다.
-- **로컬 데이터** — 검색 기록, 메모, 카드, AI 결과와 캐시는 기본적으로 `~/Library/Application Support/MacDict Community/`에 저장됩니다. 백업할 때는 앱을 먼저 종료하세요. 이 폴더나 인증 정보를 공개하지 마세요.
+[AI와 Refine](#ai와-refine)　·　[Anki 설정](#anki-설정)　·　[문제 해결](#문제가-생겼을-때)
+
+처음에는 AI 제공자와 자동 재작성이 **꺼져 있습니다**. 기능을 켜기 전에 어떤 정보가 전송되는지 확인하세요.
+
+| 동작 | 전송하는 정보와 대상 |
+| --- | --- |
+| AI 켜기 | 난이도 추정과 관련 단어 정렬을 위해 검색어, 사전 이름, 뜻 번호, 품사, 구문 표제어, 사용역 표시, 관련 단어가 백그라운드에서 AI 제공자에게 전송될 수 있습니다. |
+| AI에 질문하기 | 단어, 질문, 질문에 포함한 선택 영역을 AI 제공자에게 보냅니다. |
+| Refine 사용 | 해당 단어의 사전 본문 일부를 AI 제공자에게 보냅니다. 자동 재작성을 켜면 검색만 해도 백그라운드에서 전송될 수 있습니다. |
+| Naver 또는 Merriam-Webster 선택 | 검색어를 해당 사이트로 보냅니다. Naver는 첫 사전 항목을 열고, 찾지 못하면 검색 결과를 표시할 수 있습니다. |
+| Search web 선택 | 기본 브라우저에서 선택한 문구를 Google로 검색합니다. 오프라인에서 요청한 검색은 재연결 후 열릴 수 있습니다. |
+| Anki로 보내기 | 선택한 카드를 로컬 AnkiConnect로 보냅니다. 이후 동기화는 Anki 설정을 따릅니다. |
+
+#### AI와 Refine
+
+1. **Settings → AI reference**에서 신뢰하는 제공자만 켜세요. 요청에 실패하면 순서에 따라 다음 제공자에게 요청할 수 있습니다.
+2. **Codex CLI** 또는 **Claude Code**는 해당 도구에서 직접 로그인하세요. **Anthropic API**를 쓰려면 **Anthropic model ID**에 계정에서 사용할 수 있는 모델 이름을 입력하고 키는 앱에서 키체인에 저장하세요. 앱 실행 환경에 `MACDICT_COMMUNITY_ANTHROPIC_MODEL`이 설정되어 있으면 이 값이 우선합니다.
+3. **Test**는 실제 요청입니다. 모델을 호출하면 비용이 들거나 구독 한도가 차감될 수 있습니다. 채팅이나 이슈에 인증 정보를 올리지 마세요.
+4. 영한사전에서 **attend**를 열고 **Your page → Refined → Rewrite this word**를 선택하세요. 규칙은 앱에 포함되어 있습니다. **Compare**에서 뜻풀이와 예문을 원문과 대조하세요. 난이도는 추정치입니다.
+
+직접 요청할 때만 재작성하려면 **Rewrite new words automatically**를 꺼 두세요. 다른 AI 기능을 켜면 해당 기능은 백그라운드에서 실행될 수 있습니다.
+
+#### Anki 설정
+
+데스크톱 Anki에 **AnkiConnect**를 설치하고 Anki를 다시 연 상태로 두세요. MacDict 설정에서 덱을 확인하고 **Check Anki**를 누르세요. 기본 연결 주소는 `127.0.0.1:8765`입니다. Anki가 닫혀 있을 때 보낸 카드는 대기하다가 Anki를 다시 열면 전송될 수 있습니다.
+
+| 덱 | 노트 유형 | 필드 |
+| --- | --- | --- |
+| Default | Basic | Front · Back |
+
+노트 유형이나 필드 이름이 다르면 아래 데이터 폴더의 `anki.json`에서 `modelName`, `frontField`, `backField`를 수정하세요.
+
+**로컬 데이터**의 기본 위치는 `~/Library/Application Support/MacDict Community/`입니다. 백업할 때는 앱을 먼저 종료하세요. 검색 기록, 메모, 카드, AI 결과와 캐시를 공개하지 마세요.
 
 ### 문제가 생겼을 때
 
-`swift run macdict-probe dicts`로 사전 목록을, `swift run macdict-probe lookup take`로 실제 검색 결과를 확인하세요. 결과가 없으면 사전 앱의 다운로드가 끝났는지 확인한 뒤 MacDict를 다시 여세요. 빌드가 실패하면 첫 오류와 Swift 버전을 확인하세요. 설치 경로에 다른 앱이 있다면 덮어쓰지 말고 미리 보기를 사용하세요. 문의할 때는 macOS와 Swift 버전, 사전 이름, 예시 검색어, 민감한 내용을 지운 짧은 오류만 공유하세요.
+| 증상 | 먼저 확인할 사항 |
+| --- | --- |
+| 검색 결과가 없음 | 사전 앱에서 같은 단어를 검색하세요. 다운로드가 끝나면 MacDict를 다시 열고 `./scripts/doctor.sh`를 실행하세요. |
+| 빌드 실패 | 첫 컴파일 오류, `swift --version`, `xcrun --sdk macosx --show-sdk-path`를 확인하세요. |
+| 설치 중단 | 실행 중인 앱을 정상 종료하세요. 설치 경로에 다른 앱이 있으면 그대로 두고 미리 보기를 사용하세요. |
+| AI 사용 불가 | 제공자 설정, 로그인 여부와 실행 파일 경로를 확인하세요. 도구 감지 여부와 로그인 상태는 다릅니다. |
+
+<details>
+<summary><strong>로컬 진단 또는 문제 보고</strong></summary>
+
+프로젝트 폴더에서 사전 목록을 확인하고 검색 결과에 활성화한 사전이 나오는지 살펴보세요.
+
+```sh
+swift run macdict-probe dicts
+swift run macdict-probe lookup take
+swift run macdict-probe lookup 학교
+```
+
+개발 환경을 확인할 때는 `swift build --product MacDict`와 `swift test`를 실행하세요. 문의할 때는 macOS와 Swift 버전, 사전 이름, 예시 검색어, 민감한 내용을 지운 짧은 오류만 공유하세요. 인증 정보, 개인 경로, 검색 기록, 사전 원문과 전체 로그는 제외하세요.
+
+</details>
+
+[한국어 처음으로 ↑](#한국어)　·　[English ↑](#set-up-macdict-community)　·　[README](README.md)
