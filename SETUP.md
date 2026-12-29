@@ -103,6 +103,20 @@ Press <kbd>⌘</kbd> <kbd>K</kbd>, type **take**, then press <kbd>Return</kbd>. 
 
 **You’re ready when a local definition appears.** Press <kbd>⌘</kbd> <kbd>Y</kbd> to revisit searches. Choose **Settings → Pause history** to stop recording new ones.
 
+### Try one meaning of *take off* · optional
+
+> The plane took off at noon.
+>
+> Her bakery took off after a local review.
+
+What happened to the bakery? One dictionary is enough for this exercise. You can leave AI off.
+
+1. **Get a feel for it in Korean.** Try *갑자기 인기를 얻다*. If you have an English dictionary, check the nuance. Here the bakery **started doing well very quickly**.
+2. **Look away and explain it.** How would you tell a friend what changed after the review? Use your own words.
+3. **Would you use this meaning again?** If so, choose **+ Card** in MacDict and write your own card for just this meaning. Put the bakery sentence in **Context** and your explanation in **Your definition**. Later, read the sentence and recall the meaning before checking your answer.
+
+**Try it in a new sentence.** *Her podcast took off last summer.* What changed?
+
 ## Optional features
 
 [AI and Refine](#ai-and-refine)　·　[Anki](#anki)　·　[Troubleshooting](#troubleshooting)
@@ -265,6 +279,20 @@ codesign --verify --deep --strict "$app" && open "$app"
 <kbd>⌘</kbd> <kbd>K</kbd>를 누르고 **take**를 입력한 뒤 <kbd>Return</kbd>을 누르세요. **English**를 선택해 구동사 **take off**를 찾아보세요. 영한사전만 켰다면 **attend**, 국어사전만 켰다면 **학교**를 검색하세요.
 
 **로컬 사전의 뜻풀이가 보이면 준비가 끝났습니다.** <kbd>⌘</kbd> <kbd>Y</kbd>로 검색 기록을 열 수 있습니다. 새 기록 저장을 멈추려면 **Settings → Pause history**를 선택하세요.
+
+#### 가볍게 연습해 보기 · *take off*의 한 가지 뜻
+
+> The plane took off at noon.
+>
+> Her bakery took off after a local review.
+
+두 번째 문장에서 빵집에 무슨 일이 생겼을까요? 사전 하나로도 충분하고 AI는 켜지 않아도 됩니다.
+
+1. **한국어로 감을 잡아 보세요.** *갑자기 인기를 얻다* 정도면 충분해요. 영영사전이 있다면 뜻을 더 살펴보세요. 여기서는 빵집이 **짧은 시간에 잘되기 시작했다**는 뉘앙스가 있어요.
+2. **사전을 덮고 내 말로 풀어 보세요.** 후기가 나온 뒤 빵집이 어떻게 달라졌는지 친구에게 말한다면 어떻게 설명할까요?
+3. **이 뜻을 다시 쓸 일이 있을까요?** 그렇다면 MacDict에서 **+ Card**를 눌러 이 뜻만 담은 카드를 직접 만들어 보세요. **Context**에는 빵집 문장을, **Your definition**에는 내 말로 풀어 쓴 뜻을 적어요. 나중에 문장만 읽고 뜻을 떠올린 뒤 답을 확인하세요.
+
+**다른 문장에서도 생각해 보세요.** *Her podcast took off last summer.* 지난여름에 어떤 변화가 있었을까요?
 
 ### 선택 기능과 개인정보
 

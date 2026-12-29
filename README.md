@@ -1,18 +1,32 @@
 ![MacDict Community](docs/cover.svg)
 
 <p align="center">
-  <a href="#한국어"><strong>한국어</strong></a>　·　<a href="SETUP.md#한국어">설치 안내</a>　·　<a href="#start-here"><strong>English</strong></a>　·　<a href="SETUP.md">Setup guide</a>
+  <a href="#한국어"><strong>한국어</strong></a>　·　<a href="SETUP.md#한국어">설치 안내</a>　·　<a href="#read--keep"><strong>English</strong></a>　·　<a href="SETUP.md">Setup guide</a>
 </p>
 
-Look up **take**, follow **take off** to the meaning you need, and turn it into a study card. MacDict Community brings your Mac’s English and Korean dictionaries together in one offline reader.
+I use MacDict to read English through Korean and decide which meanings are worth keeping. The dictionaries on your Mac work offline.
 
-**take**를 찾다가 **take off**가 궁금해지면 같은 화면에서 뜻을 확인하고 복습 카드로 남겨 보세요. Mac에 내려받은 영영·영한·국어사전을 인터넷 없이 함께 볼 수 있습니다.
+저는 영어를 읽다 궁금한 표현이 나오면 한국어로 먼저 감을 잡고, 다시 쓰고 싶은 뜻만 남깁니다. Mac에 내려받은 사전은 오프라인에서도 쓸 수 있어요.
 
 | Setup · 설치 방법 | English | 한국어 |
 | --- | --- | --- |
 | **Finder** | [Download ZIP](https://github.com/lminsl/macdict-community/archive/refs/heads/main.zip) → [Open Setup.command](#with-finder) | [ZIP 다운로드](https://github.com/lminsl/macdict-community/archive/refs/heads/main.zip) → [설치 메뉴 열기](#시작하기) |
 | **AI agent** | [Copy the setup prompt](#with-an-ai-coding-agent) | [설치 요청문 복사하기](#ai-에이전트로-설치하기) |
 | **Terminal** | [Build a preview](#with-terminal) | [터미널 명령어 보기](SETUP.md#빌드와-설치) |
+
+## Read · Keep
+
+> The plane took off at noon.
+>
+> Her bakery took off after a local review.
+
+**Read.** I start with a short Korean gloss. *이륙하다* fits the plane. *갑자기 인기를 얻다* gives me a foothold for the bakery. I keep the gloss short so I can return to the sentence before I lose the thread.
+
+Then I check the English definition. Could I say the bakery *took off* the day it opened, even if nobody came in? Opening the doors alone wouldn’t do it. Here, the bakery started doing well very quickly after the review.
+
+**Keep.** I ask myself, *Will I want to use this meaning again?* If so, I put the bakery sentence on one card, look away from the entry and explain that one use in my own words. Writing the card is the part that helps me learn. If I’m unsure, I can compare an AI explanation with the original before I try again.
+
+[Try it yourself](SETUP.md#first-lookup) · [한국어로 읽기](#한국어)
 
 ## Start here
 
@@ -42,6 +56,9 @@ Read AGENTS.md and SETUP.md. Check my Mac and dictionaries.
 Explain anything missing, then ask whether to build a preview or install
 in my Applications folder. Verify a local lookup for “take” or “학교”.
 Leave AI, online searches and Anki off. Never ask for credentials in chat.
+After setup, offer one short practice round. If I agree, give me a fresh
+sentence with “take off” and wait for my interpretation before giving a hint.
+Let me decide whether to write a card. Leave the wording to me.
 ```
 
 ### With Terminal
@@ -66,6 +83,20 @@ Press **⌘K**, enter **take** and press **Return**. Choose **English** for Oxfo
 
 ## 한국어
 
+### Read · Keep — 읽고, 내 말로 남기기
+
+> The plane took off at noon.
+>
+> Her bakery took off after a local review.
+
+**읽기.** 저는 영한사전에서 짧은 풀이를 먼저 봅니다. 비행기라면 *이륙하다*, 빵집이라면 *갑자기 인기를 얻다* 정도로 감을 잡아요. 짧게 보는 이유는 문장에서 무엇이 궁금했는지 잊기 전에 다시 그 문장으로 돌아가고 싶어서예요.
+
+그다음엔 영영사전으로 뜻의 경계를 확인합니다. 빵집이 문을 연 날 손님이 한 명도 없었어도 *took off*라고 할 수 있을까요? 문을 열었다는 사실만으로는 부족해요. 여기서는 후기가 나온 뒤 **장사가 갑자기 잘되기 시작했다**는 뜻이니까요.
+
+**남기기.** ‘이 뜻을 다시 써 볼 일이 있을까?’ 하고 스스로에게 물어봅니다. 그럴 것 같으면 카드 한 장을 만들어요. 앞면에 빵집 문장을 적고, 사전에서 눈을 뗀 뒤 뒷면에 이 문장에서의 뜻 하나만 제 말로 풀어 써요. 제게는 이렇게 직접 써 보는 시간이 곧 공부입니다. 헷갈리면 AI의 설명을 원문과 대조해 보고 다시 제 말로 써 봅니다.
+
+[직접 연습해 보기](SETUP.md#첫-검색) · [설치 안내](SETUP.md#한국어)
+
 ### 시작하기
 
 **macOS 14 이상**, [Swift 6](SETUP.md#준비), 지원 사전 한 종류 이상이 필요합니다. 이 저장소에는 소스 코드가 들어 있고, 설치할 때 내 Mac에서 앱을 빌드합니다.
@@ -86,6 +117,9 @@ AGENTS.md와 SETUP.md를 먼저 읽고 Mac과 사전 설정을 확인해 줘.
 부족한 조건을 설명한 뒤 미리 보기만 할지 내 응용 프로그램 폴더에 설치할지 물어봐 줘.
 로컬 사전에서 take 또는 학교가 검색되는지 확인해 줘.
 AI, 온라인 검색, Anki는 켜지 말고 채팅에 인증 정보를 요청하지 마.
+설치가 끝나면 짧게 연습해 볼지 물어봐 줘. 내가 원하면 take off가 들어간
+새 문장 하나를 보여 주고, 내가 뜻을 설명할 때까지 힌트나 정답을 말하지 마.
+카드를 만들지는 내가 정하고, 문구도 직접 쓸게.
 ```
 
 ### 처음 검색해 보기
