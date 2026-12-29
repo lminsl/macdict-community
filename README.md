@@ -1,3 +1,5 @@
+> the limits of my language are the limits of my world
+
 ![MacDict Community](docs/cover.svg)
 
 <p align="center">
