@@ -1,4 +1,6 @@
 > the limits of my language are the limits of my world
+>
+> — Paraphrased from Ludwig Wittgenstein, [*Tractatus Logico-Philosophicus* §5.6](https://people.umass.edu/klement/tlp/tlp-hyperlinked.html#p5.6OGD)
 
 ![MacDict Community](docs/cover.svg)
 
@@ -18,13 +20,19 @@ I use MacDict to read English through Korean and decide which meanings are worth
 
 ## Read · Keep
 
+Wittgenstein asks how the limits of what we can meaningfully say relate to the limits of the world we can describe. When I read in English, I ask myself a more practical question. *How precisely can I explain this sentence?* The diagram shows what I aim for with MacDict.
+
+![High-resolution vocabulary + perfect grammar → perfect understanding of a phrase → perfect understanding of a sentence](docs/meaning-tree.svg)
+
 > The plane took off at noon.
 >
 > Her bakery took off after a local review.
 
 **Read.** I start with a short Korean gloss. *이륙하다* fits the plane. *갑자기 인기를 얻다* gives me a foothold for the bakery. I keep the gloss short so I can return to the sentence before I lose the thread.
 
-Then I check the English definition. Could I say the bakery *took off* the day it opened, even if nobody came in? Opening the doors alone wouldn’t do it. Here, the bakery started doing well very quickly after the review.
+Then I check the English definition. Could I say the bakery *took off* the day it opened, even if nobody came in? Opening the doors alone wouldn’t do it. Here, *take off* means to start doing well very quickly. That’s what I mean by **high-resolution vocabulary** — being able to tell similar meanings apart.
+
+Now I read the whole sentence again. *Took* is the past tense of *take* in the phrasal verb *take off*. *After* tells me the review came first. Did it cause the bakery’s success? The sentence leaves that open.
 
 **Keep.** I ask myself, *Will I want to use this meaning again?* If so, I put the bakery sentence on one card, look away from the entry and explain that one use in my own words. Writing the card is the part that helps me learn. If I’m unsure, I can compare an AI explanation with the original before I try again.
 
@@ -87,13 +95,19 @@ Press **⌘K**, enter **take** and press **Return**. Choose **English** for Oxfo
 
 ### Read · Keep — 읽고, 내 말로 남기기
 
+비트겐슈타인은 우리가 의미 있게 말할 수 있는 범위와 우리가 묘사할 수 있는 세계의 범위가 어떻게 맞닿아 있는지 묻습니다. 저는 영어를 읽을 때 조금 더 작은 질문을 던져요. *이 문장을 내 말로 얼마나 정확하게 설명할 수 있을까?* 아래 그림은 제가 MacDict로 공부할 때 지향하는 목표입니다.
+
+![정교한 어휘력 + 완벽한 문법 지식 → 구의 의미를 온전히 이해하기 → 문장의 의미를 온전히 이해하기](docs/meaning-tree.svg)
+
 > The plane took off at noon.
 >
 > Her bakery took off after a local review.
 
 **읽기.** 저는 영한사전에서 짧은 풀이를 먼저 봅니다. 비행기라면 *이륙하다*, 빵집이라면 *갑자기 인기를 얻다* 정도로 감을 잡아요. 짧게 보는 이유는 문장에서 무엇이 궁금했는지 잊기 전에 다시 그 문장으로 돌아가고 싶어서예요.
 
-그다음엔 영영사전으로 뜻의 경계를 확인합니다. 빵집이 문을 연 날 손님이 한 명도 없었어도 *took off*라고 할 수 있을까요? 문을 열었다는 사실만으로는 부족해요. 여기서는 후기가 나온 뒤 **장사가 갑자기 잘되기 시작했다**는 뜻이니까요.
+그다음엔 영영사전으로 뜻의 경계를 확인합니다. 빵집이 문을 연 날 손님이 한 명도 없었어도 *took off*라고 할 수 있을까요? 문을 열었다는 사실만으로는 부족해요. 여기서는 장사가 갑자기 잘되기 시작했다는 뜻이니까요. 제가 말하는 **정교한 어휘력**은 이렇게 비슷한 뜻의 차이를 구별하는 힘이에요.
+
+이제 문장 전체를 다시 읽어 봅니다. *took*은 구동사 *take off*에서 *take*가 과거형으로 바뀐 거예요. *after*를 보면 후기가 먼저 나왔다는 걸 알 수 있어요. 그 후기 덕분에 장사가 잘됐을까요? 이 문장만으로는 알 수 없습니다.
 
 **남기기.** ‘이 뜻을 다시 써 볼 일이 있을까?’ 하고 스스로에게 물어봅니다. 그럴 것 같으면 카드 한 장을 만들어요. 앞면에 빵집 문장을 적고, 사전에서 눈을 뗀 뒤 뒷면에 이 문장에서의 뜻 하나만 제 말로 풀어 써요. 제게는 이렇게 직접 써 보는 시간이 곧 공부입니다. 헷갈리면 AI의 설명을 원문과 대조해 보고 다시 제 말로 써 봅니다.
 

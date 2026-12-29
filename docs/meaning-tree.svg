@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="756" viewBox="0 0 1080 756" role="img" aria-labelledby="title detail">
+  <title id="title">How meanings build on one another · 의미가 이어지는 과정</title>
+  <desc id="detail">High-resolution vocabulary and perfect grammar combine to give a perfect understanding of a phrase, then a perfect understanding of a sentence. 정교한 어휘력과 완벽한 문법 지식이 만나 구의 이해로, 다시 문장의 이해로 이어집니다.</desc>
+  <defs>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#fdf9ed"/>
+      <stop offset="1" stop-color="#f6efde"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1078" height="754" rx="28" fill="url(#paper)" stroke="#e8ddc5" stroke-width="2"/>
+  <g fill="#142443" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="57" letter-spacing="-1.5">
+    <text x="266" y="90">High-resolution</text>
+    <text x="266" y="152" font-size="65" font-style="italic" fill="#2149bf">vocabulary</text>
+    <text x="814" y="90">Perfect</text>
+    <text x="814" y="152" font-size="65" font-style="italic" fill="#2149bf">grammar</text>
+    <text x="540" y="424">Perfect understanding of <tspan font-style="italic" fill="#2149bf">a phrase</tspan></text>
+    <text x="540" y="640">Perfect understanding of <tspan font-style="italic" fill="#2149bf">a sentence</tspan></text>
+  </g>
+  <g fill="#364764" text-anchor="middle" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" font-size="38" font-weight="500" letter-spacing="-.7">
+    <text x="266" y="215">정교한 어휘력</text>
+    <text x="814" y="215">완벽한 문법 지식</text>
+    <text x="540" y="481">구의 의미를 온전히 이해하기</text>
+    <text x="540" y="697">문장의 의미를 온전히 이해하기</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M519 123h42m-21-21v42" stroke="#dc4d2a" stroke-width="8"/>
+    <path d="M266 250v10c0 69 274 3 274 82M814 250v10c0 69-274 3-274 82M540 514v49" stroke="#244dc7" stroke-width="5"/>
+    <path d="M525 331l15 17 15-17M525 549l15 17 15-17" stroke="#244dc7" stroke-width="6"/>
+  </g>
+</svg>
