@@ -116,7 +116,10 @@ struct SidePanel: View {
     private var content: some View {
         VStack(spacing: 0) {
             header
-            TodayVocabularyBar(history: model.history)
+            // Leave the full panel height to the card editor on short windows.
+            if page.tab != .notes || page.cardDraft == nil {
+                TodayVocabularyBar(history: model.history)
+            }
             Rectangle().fill(Theme.hairlineSoft).frame(height: 1)
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
