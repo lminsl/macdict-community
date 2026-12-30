@@ -27,6 +27,8 @@ After a successful local lookup, ask “Want to try one phrase in two sentences?
 
 Never write the card for them, save anything, change settings or send anything to Anki during this exercise.
 
+To check **Today’s vocab**, use synthetic lookups in an isolated history. Verify that **Copy list** includes each headword once, one per line. Keep personal clipboard contents private.
+
 ## Development
 
 Keep local reading usable without external services. Use synthetic data and isolated test stores. Run `swift build --product MacDict` and the relevant tests listed in `SETUP.md`. Keep credentials, lookup histories, learned words, real decks, generated bundles, app support data and third-party dictionary contents out of commits and issue reports. A setup request does not authorize publishing, pushing changes or opening a pull request.
@@ -53,3 +55,5 @@ Keep local reading usable without external services. Use synthetic data and isol
 3. **남기기.** “다음에 이 뜻을 기억해 두면 도움이 될까요?”라고 물어보세요. 그렇다면 앞면에는 이 뜻 하나만 떠올릴 수 있는 문장을, 뒷면에는 짧은 풀이를 직접 써 보도록 권하세요. 필요 없다면 여기서 마치세요.
 
 이 연습에서는 카드를 대신 쓰거나 내용을 저장하지 마세요. 설정을 바꾸거나 Anki로 보내지도 마세요.
+
+**Today’s vocab**은 별도의 테스트 기록에 예시 단어를 넣어 확인하세요. **Copy list**로 각 표제어가 중복 없이 한 줄씩 복사되는지 확인하고 개인 클립보드 내용은 공개하지 마세요.

@@ -2,6 +2,89 @@ import AppKit
 import MacDictKit
 import SwiftUI
 
+/// A preview and a one-click export of the same local History rows.
+struct TodayVocabularyBar: View {
+    @ObservedObject var history: HistoryModel
+    @State private var showingList = false
+    @State private var copiedAt: Date?
+
+    static func text(_ entries: [HistoryEntry]) -> String {
+        entries.map { $0.headword.split(whereSeparator: \.isNewline).joined(separator: " ") }
+            .joined(separator: "\n")
+    }
+
+    static func copy(_ entries: [HistoryEntry], to board: NSPasteboard) -> Bool {
+        let words = text(entries)
+        guard !words.isEmpty else { return false }
+        board.clearContents()
+        return board.setString(words, forType: .string)
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Button {
+                history.refreshTodayVocabulary()
+                showingList.toggle()
+            } label: {
+                HStack(spacing: 5) {
+                    Text("Today’s vocab").font(Theme.sans(13, .semibold))
+                    Text("\(history.todayVocabulary.count)").monospacedDigit()
+                    Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold))
+                }
+            }
+            .help("Preview today’s recorded lookups")
+            .popover(isPresented: $showingList, arrowEdge: .bottom) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text("Today’s vocab").font(Theme.sans(14, .semibold))
+                        Spacer()
+                        copyButton
+                    }
+                    if history.paused {
+                        Text("History is paused. New lookups won’t appear here.").foregroundStyle(Theme.caution)
+                    }
+                    if !history.todayVocabulary.isEmpty {
+                        ScrollView {
+                            Text(verbatim: Self.text(history.todayVocabulary))
+                                .font(Theme.sans(14)).lineSpacing(5).textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .frame(height: min(320, CGFloat(history.todayVocabulary.count) * 23 + 6))
+                    } else if !history.paused {
+                        Text("Look up a word to start today’s list.").foregroundStyle(Theme.muted)
+                    }
+                }
+                .padding(16).frame(width: 290).background(Theme.white)
+            }
+            Spacer(minLength: 0)
+            copyButton
+        }
+        .font(Theme.sans(12, .medium)).foregroundStyle(Theme.ink).buttonStyle(.plain)
+        .padding(.horizontal, 20).padding(.vertical, 9)
+        .background(Theme.panelBox)
+        .onAppear { history.refreshTodayVocabulary() }
+        .onChange(of: history.todayVocabulary) { copiedAt = nil }
+        .task(id: copiedAt) {
+            guard copiedAt != nil else { return }
+            do { try await Task.sleep(for: .seconds(1.6)) } catch { return }
+            copiedAt = nil
+        }
+    }
+
+    private var copyButton: some View {
+        Button {
+            history.refreshTodayVocabulary()
+            if Self.copy(history.todayVocabulary, to: .general) { copiedAt = Date() }
+        } label: {
+            Label(copiedAt == nil ? "Copy list" : "Copied", systemImage: copiedAt == nil ? "doc.on.doc" : "checkmark")
+                .foregroundStyle(history.todayVocabulary.isEmpty ? Theme.faint : copiedAt == nil ? Theme.accent : Theme.success)
+        }
+        .buttonStyle(.plain)
+        .disabled(history.todayVocabulary.isEmpty)
+        .help("Copy one word or phrase per line")
+    }
+}
+
 /// "Your page" side panel: Notes (own words, web clippings) · Cards → Anki · Related words ·
 /// Looked up from here · the small AI reference box. Nothing here saves without a button press.
 struct SidePanel: View {
@@ -19,6 +102,7 @@ struct SidePanel: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Your page").font(Theme.sans(14, .semibold))
                 Text("Pick a word to see your page.").font(Theme.sans(13)).foregroundStyle(Theme.muted)
+                TodayVocabularyBar(history: model.history).padding(.horizontal, -20)
                 Spacer()
             }
             .padding(.horizontal, 20).padding(.vertical, 16)
@@ -32,6 +116,7 @@ struct SidePanel: View {
     private var content: some View {
         VStack(spacing: 0) {
             header
+            TodayVocabularyBar(history: model.history)
             Rectangle().fill(Theme.hairlineSoft).frame(height: 1)
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {

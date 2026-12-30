@@ -87,6 +87,8 @@ To install a copy, quit the preview and run `./scripts/setup.sh --install`. The 
 
 Press <kbd>⌘K</kbd>, type **take** and press <kbd>Return</kbd>. Choose **English** for Oxford or **Korean–English** for New Ace. Find **take off**, add a note or hide a meaning to test yourself. Press <kbd>⌘Y</kbd> to revisit your history.
 
+In the right sidebar, open **Today’s vocab** to review today’s recorded lookups, newest first. **Copy list** puts each word or phrase on its own line, with duplicates removed.
+
 ## Optional features and privacy
 
 - **Naver and Merriam-Webster** receive your search term when you choose their tabs.

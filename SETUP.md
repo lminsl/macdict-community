@@ -103,6 +103,8 @@ Press <kbd>⌘</kbd> <kbd>K</kbd>, type **take**, then press <kbd>Return</kbd>. 
 
 **You’re ready when a local definition appears.** Press <kbd>⌘</kbd> <kbd>Y</kbd> to revisit searches. Choose **Settings → Pause history** to stop recording new ones.
 
+In the right sidebar, open **Today’s vocab** to review today’s recorded lookups, newest first. **Copy list** puts each word or phrase on its own line, with duplicates removed.
+
 ### Try one meaning of *take off* · optional
 
 > The plane took off at noon.
@@ -279,6 +281,8 @@ codesign --verify --deep --strict "$app" && open "$app"
 <kbd>⌘</kbd> <kbd>K</kbd>를 누르고 **take**를 입력한 뒤 <kbd>Return</kbd>을 누르세요. **English**를 선택해 구동사 **take off**를 찾아보세요. 영한사전만 켰다면 **attend**, 국어사전만 켰다면 **학교**를 검색하세요.
 
 **로컬 사전의 뜻풀이가 보이면 준비가 끝났습니다.** <kbd>⌘</kbd> <kbd>Y</kbd>로 검색 기록을 열 수 있습니다. 새 기록 저장을 멈추려면 **Settings → Pause history**를 선택하세요.
+
+오른쪽 사이드바에서 **Today’s vocab**을 열면 오늘 검색 기록에 남은 단어를 최근 순으로 볼 수 있습니다. **Copy list**를 누르면 중복을 뺀 단어와 구문이 한 줄에 하나씩 복사됩니다.
 
 #### 가볍게 연습해 보기 · *take off*의 한 가지 뜻
 

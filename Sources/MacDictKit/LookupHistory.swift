@@ -146,6 +146,15 @@ extension PageStore {
         try query("SELECT \(Self.historyColumns) FROM history ORDER BY last_at DESC, id DESC LIMIT ?", [limit]) { Self.entry($0) }
     }
 
+    /// One entry per normalized headword across dictionaries and homonyms.
+    /// Use the same local day and most recent spelling as History, without its panel limit.
+    public func vocabulary(on date: Date, calendar: Calendar = .current) throws -> [HistoryEntry] {
+        let rows = try query("SELECT \(Self.historyColumns) FROM history WHERE day = ? ORDER BY last_at DESC, id DESC",
+                             [Self.historyDay(date, calendar: calendar)]) { Self.entry($0) }
+        var seen = Set<String>()
+        return rows.filter { seen.insert($0.key).inserted }
+    }
+
     public func historyCount() throws -> Int {
         try query("SELECT COUNT(*) FROM history", []) { Int($0.int(0)) }.first ?? 0
     }

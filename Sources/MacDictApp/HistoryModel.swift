@@ -1,3 +1,5 @@
+import AppKit
+import Combine
 import Foundation
 import MacDictKit
 import SwiftUI
@@ -22,6 +24,8 @@ final class HistoryModel: ObservableObject {
     @Published var query = "" { didSet { if query != oldValue { rebuild() } } }
     @Published var filter: HistoryFilter = .all { didSet { if filter != oldValue { rebuild() } } }
     @Published private(set) var groups: [HistoryDayGroup] = []
+    @Published private(set) var todayVocabulary: [HistoryEntry] = []
+    private var vocabularyObserver: AnyCancellable?
     @Published var selectedID: Int64?
     @Published private(set) var total = 0
     @Published private(set) var shown = 0
@@ -41,7 +45,14 @@ final class HistoryModel: ObservableObject {
 
     init(page: PageModel, recorder: HistoryRecorder? = nil) {
         self.page = page
-        self.recorder = recorder ?? HistoryRecorder(store: page.store, isPaused: { UserDefaults.standard.bool(forKey: Prefs.pauseHistory) })
+        self.recorder = recorder ?? HistoryRecorder(store: page.store, isPaused: { UserDefaults.standard.bool(forKey: Prefs.pauseHistory) },
+                                                   calendar: .autoupdatingCurrent)
+        let center = NotificationCenter.default
+        vocabularyObserver = center.publisher(for: .NSCalendarDayChanged)
+            .merge(with: center.publisher(for: NSApplication.didBecomeActiveNotification),
+                   center.publisher(for: .NSSystemTimeZoneDidChange))
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.refreshTodayVocabulary() }
         paused = UserDefaults.standard.bool(forKey: Prefs.pauseHistory)
         defaultsObserver = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshPaused() }
@@ -67,8 +78,15 @@ final class HistoryModel: ObservableObject {
     @discardableResult
     func record(dictionary: DictionaryID, headword: String, homonym: Int, via: HistoryVia) -> Bool {
         let kept = recorder.record(dictionary: dictionary, headword: headword, homonym: homonym, via: via)
-        if kept, isOpen { reload() }
+        if kept {
+            if isOpen { reload() } else { refreshTodayVocabulary() }
+        }
         return kept
+    }
+
+    func refreshTodayVocabulary() {
+        let entries = (try? store?.vocabulary(on: now(), calendar: recorder.calendar)) ?? []
+        if entries != todayVocabulary { todayVocabulary = entries }
     }
 
     // MARK: Panel
@@ -89,6 +107,7 @@ final class HistoryModel: ObservableObject {
     /// Reads the rows and the badge sets again (the panel opens, a word is recorded, history is cleared or restored).
     func reload() {
         let started = Date()
+        refreshTodayVocabulary()
         all = (try? store?.history(limit: 20_000)) ?? []
         total = (try? store?.historyCount()) ?? all.count
         var s = HistoryBadgeSets()
