@@ -3,9 +3,17 @@ import Foundation
 /// The WebKit reader may follow only direct first-party HTTPS navigation. JavaScript
 /// finds an entry in document order; Swift validates the returned URL independently.
 public enum OnlineDictionary: String, CaseIterable, Identifiable, Sendable {
-    case naver, merriamWebster
+    case naver, merriamWebster, oxford, britannica, collins
     public var id: String { rawValue }
-    public var title: String { self == .naver ? "Naver" : "Merriam-Webster" }
+    public var title: String {
+        switch self {
+        case .naver: "Naver"
+        case .merriamWebster: "Merriam-Webster"
+        case .oxford: "Oxford Learner’s"
+        case .britannica: "Britannica"
+        case .collins: "Collins"
+        }
+    }
 
     private func escaped(_ query: String) -> String? {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -18,6 +26,13 @@ public enum OnlineDictionary: String, CaseIterable, Identifiable, Sendable {
         guard let term = escaped(query) else { return nil }
         switch self {
         case .naver: return URL(string: "https://search.naver.com/search.naver?query=" + term)
+        case .oxford: return URL(string: "https://www.oxfordlearnersdictionaries.com/search/english/?q=" + term)
+        case .britannica: return URL(string: "https://www.britannica.com/dictionary/" + term)
+        case .collins:
+            // The publisher uses a lowercased, hyphenated path for phrases.
+            let slug = query.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: "-")
+            guard let path = escaped(slug) else { return nil }
+            return URL(string: "https://www.collinsdictionary.com/dictionary/english/" + path)
         case .merriamWebster: return URL(string: "https://www.merriam-webster.com/dictionary/" + term)
         }
     }
@@ -36,6 +51,9 @@ public enum OnlineDictionary: String, CaseIterable, Identifiable, Sendable {
         case .naver:
             if host == "search.naver.com" { return url.path == "/search.naver" }
             return host == "en.dict.naver.com" || host == "ko.dict.naver.com"
+        case .oxford: return host == "www.oxfordlearnersdictionaries.com"
+        case .britannica: return host == "www.britannica.com" && (url.path == "/dictionary" || url.path.hasPrefix("/dictionary/"))
+        case .collins: return host == "www.collinsdictionary.com"
         case .merriamWebster:
             return host == "www.merriam-webster.com" || host == "merriam-webster.com"
         }
@@ -52,7 +70,30 @@ public enum OnlineDictionary: String, CaseIterable, Identifiable, Sendable {
 
     public func isEntry(url: URL) -> Bool {
         guard permits(url: url) else { return false }
-        if self == .merriamWebster { return url.path.hasPrefix("/dictionary/") && url.path.count > "/dictionary/".count }
+        let prefix: String
+        switch self {
+        case .merriamWebster, .britannica: prefix = "/dictionary/"
+        case .oxford: prefix = "/definition/english/"
+        case .collins: prefix = "/dictionary/english/"
+        case .naver: return isNaverEntry(url)
+        }
+        return url.path.hasPrefix(prefix) && url.path.count > prefix.count
+    }
+
+    /// A publisher's ads may still be loading after the definition appears.
+    public var entryReadyJavaScript: String {
+        let selector: String
+        switch self {
+        case .naver: return "false"
+        case .merriamWebster: selector = ".dtText, .definition, .entry-word-section-container"
+        case .oxford: selector = ".sense .def"
+        case .britannica: selector = ".def_text, .sense .def"
+        case .collins: selector = ".def, .definitions"
+        }
+        return "Boolean(document.querySelector('h1, .hw_txt')?.innerText.trim() && document.querySelector('\(selector)')?.innerText.trim())"
+    }
+
+    private func isNaverEntry(_ url: URL) -> Bool {
         guard url.path == "/", url.query == nil, let fragment = url.fragment else { return false }
         let pair: String
         switch url.host?.lowercased() {

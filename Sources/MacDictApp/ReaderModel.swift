@@ -76,9 +76,48 @@ struct LoopPrompt: Equatable {
 final class ReaderModel: ObservableObject {
     @Published var searchText = ""
     @Published var onlineLookup: OnlineLookup?
+    // Opt in only for the interactive app. Test and snapshot models stay local by default.
+    var prefetchNaverEnabled = false {
+        didSet { if !prefetchNaverEnabled { discardPreload() } }
+    }
+    private(set) var preloadedNaver: OnlineLookup?
+    private var preloadWasOpened = false
+
+    private func discardPreload() {
+        // A visible page is now an explicit lookup. Leave it open until the user switches.
+        if preloadedNaver !== onlineLookup { preloadedNaver?.close() }
+        preloadedNaver = nil
+        preloadWasOpened = false
+    }
+
+    private func prepareNaver(_ query: String, via: HistoryVia?) {
+        // Once visible, the site may have navigated to another word, even via a hash change.
+        // Keep browsing state across tabs, but start fresh on a new submission in that case.
+        if preloadWasOpened || preloadedNaver?.query != query || preloadedNaver?.error != nil { discardPreload() }
+        guard preloadedNaver == nil,
+              OnlineDictionary.shouldPreloadNaver(query, via: via, enabled: prefetchNaverEnabled, offline: isOffline)
+        else { return }
+        preloadedNaver = OnlineLookup(.naver, query: query)
+    }
+
     func showLocalDictionaries() {
-        onlineLookup?.close()
+        if onlineLookup !== preloadedNaver { onlineLookup?.close() }
         onlineLookup = nil
+    }
+
+    func selectOnlineDictionary(_ source: OnlineDictionary?) {
+        guard let source else { showLocalDictionaries(); return }
+        guard !isLoading, let query = outcome?.query, !query.isEmpty else { return }
+        showLocalDictionaries()
+        if source == .naver, let cached = preloadedNaver {
+            if cached.query == query && cached.error == nil {
+                preloadWasOpened = true
+                onlineLookup = cached
+                return
+            }
+            discardPreload()
+        }
+        onlineLookup = OnlineLookup(source, query: query)
     }
     @Published private(set) var outcome: LookupOutcome?
     @Published private(set) var selectedItemID: String?
@@ -206,6 +245,7 @@ final class ReaderModel: ObservableObject {
     @Published var isOffline = false {
         didSet {
             guard isOffline != oldValue else { return }
+            if isOffline { discardPreload() }
             page.isOffline = isOffline
             // Back online: anything that waited for the network (difficulty dots for the open entry) runs now.
             if !isOffline { page.networkCameBack() }
@@ -656,6 +696,7 @@ final class ReaderModel: ObservableObject {
         generation += 1
         let mine = generation
         if onlineLookup != nil { showLocalDictionaries() }
+        prepareNaver(request.query, via: via)
         isLoading = true
         let engine = self.engine
         let result: LookupOutcome

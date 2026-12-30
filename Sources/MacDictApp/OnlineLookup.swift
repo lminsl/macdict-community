@@ -3,9 +3,12 @@ import MacDictKit
 import SwiftUI
 import WebKit
 
-/// Created only by an explicit source selection. A new query never reuses this session.
+/// One isolated page per query. Naver may start loading before its tab opens.
 @MainActor
 final class OnlineLookup: NSObject, ObservableObject, WKNavigationDelegate {
+    // Keep consent choices in memory until quit, isolated by publisher.
+    private static let oxfordData = WKWebsiteDataStore.nonPersistent()
+    private static let collinsData = WKWebsiteDataStore.nonPersistent()
     let source: OnlineDictionary
     let query: String
     let web: WKWebView
@@ -32,9 +35,13 @@ final class OnlineLookup: NSObject, ObservableObject, WKNavigationDelegate {
     init(_ source: OnlineDictionary, query: String) {
         self.source = source
         self.query = query
-        // No entry bridge, local file access, user scripts or shared browsing data.
+        // No entry bridge, local file access, user scripts or persistent browsing data.
         let config = WKWebViewConfiguration()
-        config.websiteDataStore = .nonPersistent()
+        switch source {
+        case .oxford: config.websiteDataStore = Self.oxfordData
+        case .collins: config.websiteDataStore = Self.collinsData
+        default: config.websiteDataStore = .nonPersistent()
+        }
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         web = WKWebView(frame: .zero, configuration: config)
         super.init()
@@ -100,12 +107,12 @@ final class OnlineLookup: NSObject, ObservableObject, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         // An ad request can keep the load event pending long after the definition is readable.
-        guard source == .merriamWebster, let page = web.url, source.isEntry(url: page) else { return }
+        guard source != .naver, let page = web.url, source.isEntry(url: page) else { return }
         resolving?.cancel()
         resolving = Task { [weak self] in
             for _ in 0..<60 {
                 guard !Task.isCancelled, let self, self.busy, self.web.url == page else { return }
-                let js = "Boolean(document.querySelector('h1')?.innerText.trim() && document.querySelector('.dtText, .definition, .entry-word-section-container'))"
+                let js = self.source.entryReadyJavaScript
                 let ready = try? await self.web.evaluateJavaScript(js) as? Bool
                 guard !Task.isCancelled, self.web.url == page else { return }
                 if ready == true {
@@ -171,12 +178,13 @@ final class OnlineLookup: NSObject, ObservableObject, WKNavigationDelegate {
 
 struct DictionarySourceBar: View {
     let query: String
-    @Binding var session: OnlineLookup?
+    let session: OnlineLookup?
+    let select: (OnlineDictionary?) -> Void
 
     var body: some View {
         HStack(spacing: 8) {
-            sourceButton(nil)
-            ForEach(OnlineDictionary.allCases) { sourceButton($0) }
+            sourceButton(nil).fixedSize()
+            ForEach(OnlineDictionary.allCases) { sourceButton($0).fixedSize() }
             if let session { OnlineControls(session: session) }
             else { Spacer(minLength: 0) }
         }
@@ -190,12 +198,11 @@ struct DictionarySourceBar: View {
         let title = source?.title ?? "Local"
         return Button {
             guard !selected else { return }
-            session?.close()
-            session = source.map { OnlineLookup($0, query: query) }
+            select(source)
         } label: {
             Text(title).font(Theme.sans(13, selected ? .semibold : .regular))
                 .foregroundStyle(selected ? Theme.accent : Theme.body2)
-                .padding(.horizontal, 10).frame(height: 30)
+                .padding(.horizontal, 7).frame(height: 30)
                 .contentShape(Rectangle())
                 .overlay(alignment: .bottom) {
                     if selected { Rectangle().fill(Theme.accent).frame(height: 2) }
@@ -216,9 +223,14 @@ private struct OnlineControls: View {
         HStack(spacing: 14) {
             Spacer(minLength: 12)
             if session.busy { ProgressView().controlSize(.small) }
-            Text(session.query).lineLimit(1).font(Theme.sans(13, .medium))
-            if let host = session.currentURL?.host {
-                Text(host).lineLimit(1).font(Theme.sans(12)).foregroundStyle(Theme.muted)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    Text(session.query).font(Theme.sans(13, .medium))
+                    if let host = session.currentURL?.host {
+                        Text(host).font(Theme.sans(12)).foregroundStyle(Theme.muted)
+                    }
+                }.fixedSize()
+                Text(session.query).lineLimit(1).font(Theme.sans(13, .medium)).help(session.query)
             }
             Button { session.web.goBack() } label: { Image(systemName: "chevron.left") }
                 .disabled(!session.canGoBack).help("Previous web page")
@@ -258,8 +270,5 @@ private struct OnlineWebView: NSViewRepresentable {
     let web: WKWebView
     func makeNSView(context: Context) -> WKWebView { web }
     func updateNSView(_ nsView: WKWebView, context: Context) {}
-    static func dismantleNSView(_ nsView: WKWebView, coordinator: ()) {
-        nsView.stopLoading()
-        nsView.navigationDelegate = nil
-    }
+    // ReaderModel closes discarded pages. A preloaded Naver page can be reattached.
 }

@@ -23,6 +23,7 @@ enum Prefs {
     /// Settings ▸ Rewrite new words automatically (A · auto-rewrite). On unless the owner turns it off.
     static let autoRewrite = "AutoRewriteNewWords"
     /// Settings ▸ Pause history: lookups are not added to History while on. Off unless the owner turns it on.
+    static let preloadNaver = "PreloadNaver"
     static let pauseHistory = "PauseHistory"
 }
 
@@ -45,6 +46,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         NSWindow.allowsAutomaticWindowTabbing = false
         NSApp.setActivationPolicy(.regular)
         NSApp.mainMenu = MainMenu.build()
+        model.prefetchNaverEnabled = UserDefaults.standard.bool(forKey: Prefs.preloadNaver)
         model.setEnglishFirst(UserDefaults.standard.bool(forKey: Prefs.englishFirst))
         // Compare opens only on request.
         model.compareByDefaultForKE = false
@@ -130,7 +132,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     @objc func showSettings(_ sender: Any?) {
         if settingsWindow == nil {
-            let view = SettingsView(history: model.history) { [weak self] englishFirst in self?.model.setEnglishFirst(englishFirst) }
+            let view = SettingsView(history: model.history, onPreloadChange: { [weak self] in self?.model.prefetchNaverEnabled = $0 }) { [weak self] englishFirst in self?.model.setEnglishFirst(englishFirst) }
             let hosting = NSHostingView(rootView: view)
             let window = NSWindow(contentRect: NSRect(origin: .zero, size: hosting.fittingSize),
                                   styleMask: [.titled, .closable], backing: .buffered, defer: false)
@@ -329,10 +331,12 @@ struct SettingsView: View {
     @AppStorage(Prefs.showDifficulty) private var showDifficulty = true
     @AppStorage("CommunityAnthropicModel") private var apiModel = ""
     @AppStorage(Prefs.autoRewrite) private var autoRewrite = false
+    @AppStorage(Prefs.preloadNaver) private var preloadNaver = false
     @AppStorage(Prefs.pauseHistory) private var pauseHistory = false
     @ObservedObject var history: HistoryModel
     // CLT-only toolchain: no @State macro, so the editable bits live in a small observable object.
     @StateObject private var st = SettingsState()
+    var onPreloadChange: (Bool) -> Void
     var onEnglishFirstChange: (Bool) -> Void
 
     private var ankiDeck: String { get { st.ankiDeck } nonmutating set { st.ankiDeck = newValue } }
@@ -427,6 +431,10 @@ struct SettingsView: View {
             Text("Korean words always open in the Korean dictionary.")
                 .font(.caption).foregroundStyle(.secondary)
             Spacer().frame(height: 8)
+            Toggle("Preload Naver on search", isOn: $preloadNaver)
+                .onChange(of: preloadNaver) { onPreloadChange(preloadNaver) }
+            Text("Sends submitted words and selected lookups to Naver before you open its tab.")
+                .font(.caption).foregroundStyle(.secondary).frame(width: 420, alignment: .leading).fixedSize(horizontal: false, vertical: true)
             Toggle("Reopen the last word when MacDict opens", isOn: $reopenLastWord)
             Text("When on, MacDict remembers only the word you typed, nothing from the entry.")
                 .font(.caption).foregroundStyle(.secondary)

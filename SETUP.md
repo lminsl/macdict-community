@@ -130,7 +130,8 @@ Providers and automatic rewriting start **off**. Before enabling a feature, chec
 | Enable AI | Background difficulty estimates and related-word ranking can send headwords, dictionary names, sense IDs, parts of speech, phrase headings, usage labels and related words to an enabled provider. |
 | Ask AI | The provider receives the word, question and any included selection. |
 | Use Refine | The provider receives dictionary excerpts for the word. Automatic rewriting lets a lookup trigger this in the background. |
-| Choose Naver or Merriam-Webster | The site receives your submitted query. Naver tries the first matching dictionary entry and can fall back to search results. |
+| Choose Naver, Merriam-Webster, Oxford Learner’s, Britannica or Collins | The site receives your submitted query. Oxford and Collins keep separate temporary site data until quit. |
+| Enable Preload Naver on search in Settings | Off by default. Naver receives submitted searches, selected words, dictionary links and service lookups in the background. Typing, opening History and reopening the last word do not trigger a request. |
 | Choose Search web | The selection opens in Google Search in your default browser. An offline request can open after reconnection. |
 | Send to Anki | The selected cards go to local AnkiConnect. Anki’s sync settings govern further syncing. |
 
@@ -309,7 +310,8 @@ codesign --verify --deep --strict "$app" && open "$app"
 | AI 켜기 | 난이도 추정과 관련 단어 정렬을 위해 검색어, 사전 이름, 뜻 번호, 품사, 구문 표제어, 사용역 표시, 관련 단어가 백그라운드에서 AI 제공자에게 전송될 수 있습니다. |
 | AI에 질문하기 | 단어, 질문, 질문에 포함한 선택 영역을 AI 제공자에게 보냅니다. |
 | Refine 사용 | 해당 단어의 사전 본문 일부를 AI 제공자에게 보냅니다. 자동 재작성을 켜면 검색만 해도 백그라운드에서 전송될 수 있습니다. |
-| Naver 또는 Merriam-Webster 선택 | 검색어를 해당 사이트로 보냅니다. Naver는 첫 사전 항목을 열고, 찾지 못하면 검색 결과를 표시할 수 있습니다. |
+| 네이버, Merriam-Webster, Oxford Learner’s, Britannica 또는 Collins 선택 | 해당 사이트에 검색어를 보냅니다. Oxford와 Collins는 앱 종료 시까지 사이트 데이터를 따로 보관합니다. |
+| 설정에서 Preload Naver on search 켜기 | 기본값은 꺼짐입니다. 검색 실행, 선택한 단어 조회, 사전 링크 또는 서비스로 조회할 때 네이버로 검색어를 미리 보냅니다. 입력 중이거나 기록이나 마지막 단어를 다시 열 때는 보내지 않습니다. |
 | Search web 선택 | 기본 브라우저에서 선택한 문구를 Google로 검색합니다. 오프라인에서 요청한 검색은 재연결 후 열릴 수 있습니다. |
 | Anki로 보내기 | 선택한 카드를 로컬 AnkiConnect로 보냅니다. 이후 동기화는 Anki 설정을 따릅니다. |
 

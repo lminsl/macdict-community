@@ -28,7 +28,7 @@ struct ContentView: View {
         VStack(spacing: 0) {
             HeaderView(model: model, focusOnAppear: focusSearchOnAppear)
             Rectangle().fill(Theme.hairline).frame(height: 1)
-            DictionarySourceBar(query: model.isLoading ? "" : model.outcome?.query ?? "", session: $model.onlineLookup)
+            DictionarySourceBar(query: model.isLoading ? "" : model.outcome?.query ?? "", session: model.onlineLookup, select: model.selectOnlineDictionary)
             Rectangle().fill(Theme.hairline).frame(height: 1)
             localReadingArea(panelWidth: panelWidth)
                 .opacity(model.onlineLookup == nil ? 1 : 0)

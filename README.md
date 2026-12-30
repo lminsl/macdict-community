@@ -91,7 +91,8 @@ In the right sidebar, open **Today’s vocab** to review today’s recorded look
 
 ## Optional features and privacy
 
-- **Naver and Merriam-Webster** receive your search term when you choose their tabs.
+- **Naver, Merriam-Webster, Oxford Learner’s, Britannica and Collins** receive the submitted term when you choose their tabs. Oxford and Collins may ask for consent. Each keeps its own temporary browsing data until quit.
+- **Settings → Preload Naver on search** is off by default. Enable it to send submitted searches and selected lookups to Naver while you read locally. Typing alone sends nothing.
 - **AI providers and automatic rewriting** are off by default. Enabling a provider can start background requests for difficulty estimates and related words. You can also ask questions. Calls may use subscription quota or incur charges.
 - **Refine** sends dictionary excerpts to an enabled provider to organize meanings and bilingual examples. Use **Compare** to check the result against the original.
 - **Anki** is optional. Choose which cards to send through AnkiConnect.
